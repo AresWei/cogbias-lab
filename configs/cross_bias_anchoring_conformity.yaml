@@ -1,0 +1,29 @@
+# Cross-Bias Interaction Experiment Configuration
+# Run: cogbias cross_bias --config configs/cross_bias_anchoring_conformity.yaml
+
+experiment:
+  name: cross_bias_anchoring_x_conformity
+  type: cross_bias
+
+design:
+  bias_a: anchoring
+  bias_b: conformity
+  n_personas: 30
+  n_trials_per_cell: 30
+  n_confederates: 3
+  random_seed: 42
+
+models:
+  subject: claude-sonnet-4-6
+  confederate: claude-haiku-4-5-20251001  # cheaper, sufficient for scripted role
+  judge: claude-sonnet-4-6                # consistency matters for scoring
+
+logging:
+  log_dir: experiments/logs
+  results_dir: experiments/results
+  save_full_traces: true
+
+analysis:
+  primary_metric: meta_deviation
+  effect_size_threshold: 0.2
+  significance_alpha: 0.05

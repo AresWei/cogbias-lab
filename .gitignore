@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.env
+
+# Experiment outputs (keep structure, ignore generated data)
+experiments/logs/*.jsonl
+experiments/results/*.csv
+experiments/results/*.png
+
+!experiments/logs/.gitkeep
+!experiments/results/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
